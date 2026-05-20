@@ -1,0 +1,197 @@
+
+
+{
+  "groups": [
+    {
+      "id": "ungrouped",
+      "name": "Ungrouped",
+      "slug": "ungrouped",
+      "description": "A generic content model group",
+      "icon": { "type": "icon", "name": "fas/star" }
+    }
+  ],
+  "models": [
+    {
+      "modelId": "portfolioBlogs",
+      "name": "Portfolio Blogs",
+      "group": "ungrouped",
+      "icon": null,
+      "description": "The blog model",
+      "singularApiName": "Blog",
+      "pluralApiName": "Blogs",
+      "fields": [
+        {
+          "id": "blogId",
+          "fieldId": "blogId",
+          "label": "Blog ID",
+          "type": "number",
+          "list": false,
+          "settings": {},
+          "renderer": { "name": "number-input", "settings": {} },
+          "storageId": "number@blogId",
+          "validation": []
+        },
+        {
+          "id": "title",
+          "fieldId": "title",
+          "label": "Title",
+          "type": "text",
+          "list": false,
+          "settings": {},
+          "renderer": { "name": "text-input", "settings": {} },
+          "storageId": "text@title",
+          "validation": [
+            {
+              "name": "required",
+              "message": "Title is required",
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "slug",
+          "fieldId": "slug",
+          "label": "Slug",
+          "type": "text",
+          "list": false,
+          "settings": {},
+          "renderer": { "name": "text-input", "settings": {} },
+          "storageId": "text@slug",
+          "validation": []
+        },
+        {
+          "id": "href",
+          "fieldId": "href",
+          "label": "Href",
+          "type": "text",
+          "list": false,
+          "settings": {},
+          "renderer": { "name": "text-input", "settings": {} },
+          "storageId": "text@href",
+          "validation": []
+        },
+        {
+          "id": "description",
+          "fieldId": "description",
+          "label": "Description",
+          "type": "long-text",
+          "list": false,
+          "settings": {},
+          "renderer": { "name": "long-text-text-area", "settings": {} },
+          "storageId": "long-text@description",
+          "validation": []
+        },
+        {
+          "id": "imageUrl",
+          "fieldId": "imageUrl",
+          "label": "Image",
+          "type": "text",
+          "list": false,
+          "settings": { "imagesOnly": true },
+          "renderer": { "name": "text-input", "settings": {} },
+          "storageId": "text@imageUrl",
+          "validation": []
+        },
+        {
+          "id": "publishedDate",
+          "fieldId": "publishedDate",
+          "label": "Published Date",
+          "type": "text",
+          "list": false,
+          "settings": {},
+          "renderer": { "name": "text-input", "settings": {} },
+          "storageId": "text@publishedDate",
+          "validation": []
+        },
+        {
+          "id": "datetime",
+          "fieldId": "datetime",
+          "label": "Datetime",
+          "type": "date",
+          "list": false,
+          "settings": {},
+          "renderer": { "name": "date-time-input", "settings": {} },
+          "storageId": "datetime@datetime",
+          "validation": []
+        },
+        {
+          "id": "category",
+          "fieldId": "category",
+          "label": "Categories",
+          "type": "text",
+          "list": true,
+          "settings": {},
+          "renderer": { "name": "text-input", "settings": {} },
+          "storageId": "text@category",
+          "validation": []
+        },
+        {
+          "id": "github",
+          "fieldId": "github",
+          "label": "GitHub",
+          "type": "text",
+          "list": false,
+          "settings": {},
+          "renderer": { "name": "text-input", "settings": {} },
+          "storageId": "text@github",
+          "validation": []
+        },
+        {
+          "id": "live",
+          "fieldId": "live",
+          "label": "Live",
+          "type": "text",
+          "list": false,
+          "settings": {},
+          "renderer": { "name": "text-input", "settings": {} },
+          "storageId": "text@live",
+          "validation": []
+        },
+        {
+          "id": "data",
+          "fieldId": "data",
+          "label": "Sections",
+          "type": "object",
+          "list": true,
+          "settings": {
+            "fields": [
+              {
+                "id": "heading",
+                "fieldId": "heading",
+                "label": "Heading",
+                "type": "text",
+                "renderer": { "name": "text-input", "settings": {} }
+              },
+              {
+                "id": "content",
+                "fieldId": "content",
+                "label": "Content",
+                "type": "long-text",
+                "renderer": { "name": "long-text-text-area", "settings": {} }
+              }
+            ]
+          },
+          "renderer": { "name": "object", "settings": {} },
+          "storageId": "object@data",
+          "validation": []
+        }
+      ],
+      "layout": [
+        ["blogId"],
+        ["title"],
+        ["slug"],
+        ["href"],
+        ["description"],
+        ["imageUrl"],
+        ["publishedDate", "datetime"],
+        ["category"],
+        ["github", "live"],
+        ["data"]
+      ],
+      "titleFieldId": "title",
+      "descriptionFieldId": "description",
+      "imageFieldId": "imageUrl",
+      "tags": ["type:model"]
+    }
+  ]
+}
